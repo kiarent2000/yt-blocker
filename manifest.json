@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "DevRhino YouTube Ad Blocker",
+  "version": "1.0",
+  "description": "Blocks YouTube ads",
+  "permissions": [
+    "declarativeNetRequest",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "*://*.doubleclick.net/*",
+    "*://*.googlevideo.com/*",
+    "*://*.googleads.g.doubleclick.net/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
